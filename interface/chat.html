@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hybrid Chatbot</title>
+  <style>
+    body { font-family: Arial; background: #f0f0f0; }
+    #chat { height: 400px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px; background: white; }
+  </style>
+</head>
+<body>
+  <h1>Hybrid Chatbot (The S AI + Conversational)</h1>
+  <div id="chat"></div>
+  <input type="text" id="input" placeholder="Type message or @command..." style="width: 80%;">
+  <button onclick="sendMessage()">Send</button>
+
+  <script type="module">
+    import { HybridAI } from '../core/sai-hybrid.js';
+    const ai = new HybridAI();
+
+    async function sendMessage() {
+      const input = document.getElementById('input');
+      const chat = document.getElementById('chat');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      chat.innerHTML += `<p><strong>You:</strong> ${msg}</p>`;
+      const response = await ai.respond(msg);
+      chat.innerHTML += `<p><strong>AI:</strong> ${response}</p>`;
+      chat.scrollTop = chat.scrollHeight;
+      input.value = '';
+    }
+
+    window.sendMessage = sendMessage;
+  </script>
+</body>
+</html>
