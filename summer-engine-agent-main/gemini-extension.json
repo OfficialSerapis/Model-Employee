@@ -1,0 +1,21 @@
+{
+  "name": "summer",
+  "version": "2.5.1",
+  "description": "Agent tooling for Summer Engine: MCP bridge, context primer, and game-dev skills. Use with the npm CLI for skill files on disk.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "summer-engine": {
+      "command": "npx",
+      "args": ["summer-engine", "mcp"],
+      "cwd": "${extensionPath}"
+    }
+  },
+  "settings": [
+    {
+      "name": "enable_pre_commit_doctor",
+      "description": "Block git commits when summer doctor needs attention (off by default)",
+      "envVar": "SUMMER_PRE_COMMIT_DOCTOR",
+      "sensitive": false
+    }
+  ]
+}
