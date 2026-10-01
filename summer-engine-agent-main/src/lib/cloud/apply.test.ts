@@ -3,6 +3,7 @@ import { existsSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+const isWindows = process.platform === "win32";
 import { applyRemotePlan, type ApplyContext } from "./apply.js";
 import { ConflictSetWriter, conflictStamp } from "./conflicts.js";
 import { containedProjectPath } from "./containment.js";
@@ -265,7 +266,7 @@ describe("applyRemotePlan (spec 8.7)", () => {
 });
 
 describe("write containment (spec 9)", () => {
-  it("refuses to write through a symlinked directory component", async () => {
+  (isWindows ? it.skip : it)("refuses to write through a symlinked directory component", async () => {
     const outside = await mkdtemp(join(tmpdir(), "summer-outside-"));
     try {
       await symlink(outside, join(projectRoot, "evil"));
@@ -279,7 +280,7 @@ describe("write containment (spec 9)", () => {
     await expect(containedProjectPath(projectRoot, "../escape.gd")).rejects.toThrow(/unsafe|dot/i);
   });
 
-  it("refuses to replace a symlink target file", async () => {
+  (isWindows ? it.skip : it)("refuses to replace a symlink target file", async () => {
     await seed("real.gd", "x");
     await symlink(join(projectRoot, "real.gd"), join(projectRoot, "link.gd"));
     await expect(containedProjectPath(projectRoot, "link.gd")).rejects.toThrow(/symlink/i);

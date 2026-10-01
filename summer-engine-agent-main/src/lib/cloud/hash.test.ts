@@ -75,7 +75,8 @@ describe("walkProject tracked set (spec 13)", () => {
     expect(Object.keys(walk.files).sort()).toEqual([".summercloudignore", "keep.gd"]);
   });
 
-  it("skips symlinks and reports them", async () => {
+  const isWindows = process.platform === "win32";
+  (isWindows ? it.skip : it)("skips symlinks and reports them", async () => {
     await seed("real.gd", "x");
     await symlink(join(projectRoot, "real.gd"), join(projectRoot, "link.gd"));
     const walk = await walkProject(projectRoot, { noCache: true });

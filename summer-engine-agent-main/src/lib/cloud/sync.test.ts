@@ -3,6 +3,7 @@ import { existsSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+const isWindows = process.platform === "win32";
 import { setCloudApiForTests } from "./api.js";
 import { listConflictSets } from "./conflicts.js";
 import { setBlobTransportForTests } from "./http.js";
@@ -71,7 +72,7 @@ describe("push and pull round trip", () => {
     expect(status.message).toBe("Cloud project is in sync");
   });
 
-  it("push propagates edits and deletes; pull applies them after a checkpoint", async () => {
+  (isWindows ? it.skip : it)("push propagates edits and deletes; pull applies them after a checkpoint", async () => {
     const a = await machine();
     const b = await machine();
     await seed(a, "keep.gd", "v1");

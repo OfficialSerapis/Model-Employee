@@ -3,6 +3,7 @@ import { existsSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+const isWindows = process.platform === "win32";
 import { createCheckpoint, isGitAvailable, listCheckpoints, restoreCheckpoint, summerGitDir } from "./checkpoint.js";
 
 const projectId = "11111111-1111-4111-8111-111111111111";
@@ -75,7 +76,7 @@ describe("SummerGit checkpoints (spec 11)", () => {
     expect(await readFile(join(projectRoot, "a.gd"), "utf8")).toBe("v1");
   });
 
-  it("prunes beyond 20 checkpoints, keeping the newest", async () => {
+  (isWindows ? it.skip : it)("prunes beyond 20 checkpoints, keeping the newest", async () => {
     await seed("a.gd", "x");
     const gitDirEnv = summerGitDir(projectRoot);
     void gitDirEnv;

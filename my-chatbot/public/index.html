@@ -3,22 +3,176 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>My Chatbot</title>
+    <title>My Personal Chatbot</title>
     <style>
-      body { font-family: system-ui,Segoe UI,Helvetica,Arial; margin: 2rem; }
-      #messages { border: 1px solid #ddd; padding: 1rem; height: 300px; overflow:auto }
-      .msg { margin: 0.5rem 0 }
-      .user { color: #0b66ff }
-      .bot { color: #0b8a44 }
+      :root {
+        --bg: #f5f7fb;
+        --panel-bg: #ffffff;
+        --panel-border: #dfe3ea;
+        --text: #111827;
+        --input-bg: #ffffff;
+        --user: #0b66ff;
+        --bot: #0b8a44;
+        --button-bg: #111827;
+        --button-text: #ffffff;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        font-family: system-ui, Segoe UI, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 2rem;
+        background: var(--bg);
+        color: var(--text);
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      body.theme-light {
+        background: #f5f7fb;
+        color: #111827;
+      }
+
+      body.theme-dark {
+        background: #000000;
+        color: #f3f4f6;
+      }
+
+      .app {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 2vw, 2.5rem);
+      }
+
+      .quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .suggestion {
+        background: rgba(17, 24, 39, 0.08);
+        color: var(--text);
+        border: 1px solid var(--panel-border);
+        border-radius: 999px;
+        padding: 0.55rem 0.85rem;
+        cursor: pointer;
+      }
+
+      body.theme-dark .suggestion {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      #messages {
+        border: 1px solid var(--panel-border);
+        background: var(--panel-bg);
+        color: var(--text);
+        border-radius: 16px;
+        padding: 1rem;
+        height: 420px;
+        overflow: auto;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+      }
+
+      .msg {
+        margin: 0.65rem 0;
+        line-height: 1.5;
+        max-width: 80%;
+        padding: 0.75rem 0.9rem;
+        border-radius: 12px;
+      }
+
+      .msg.user {
+        margin-left: auto;
+        background: rgba(11, 102, 255, 0.1);
+        color: var(--user);
+      }
+
+      .msg.bot {
+        margin-right: auto;
+        background: rgba(11, 138, 68, 0.08);
+        color: var(--bot);
+      }
+
+      #form {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+      }
+
+      #input {
+        flex: 1;
+        min-width: 0;
+        background: var(--input-bg);
+        color: var(--text);
+        border: 1px solid var(--panel-border);
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+        font-size: 1rem;
+      }
+
+      button {
+        background: var(--button-bg);
+        color: var(--button-text);
+        border: none;
+        border-radius: 12px;
+        padding: 0.8rem 1.1rem;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      #theme-toggle {
+        min-width: 160px;
+      }
+
+      #clear-chat {
+        background: rgba(17, 24, 39, 0.08);
+        color: var(--text);
+        border: 1px solid var(--panel-border);
+      }
+
+      body.theme-dark #clear-chat {
+        background: rgba(255, 255, 255, 0.05);
+      }
     </style>
   </head>
-  <body>
-    <h1>My Chatbot (starter)</h1>
-    <div id="messages"></div>
-    <form id="form">
-      <input id="input" autocomplete="off" placeholder="Type a message..." style="width:70%" />
-      <button>Send</button>
-    </form>
+  <body class="theme-light">
+    <div class="app">
+      <div class="topbar">
+        <h1>My Personal Chatbot</h1>
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark mode">Switch to dark mode</button>
+      </div>
+
+      <div class="quick-actions">
+        <button type="button" class="suggestion">Tell me a joke</button>
+        <button type="button" class="suggestion">What can you do?</button>
+        <button type="button" class="suggestion">What time is it?</button>
+        <button type="button" class="suggestion">Plan my day</button>
+        <button type="button" id="clear-chat">Clear chat</button>
+      </div>
+
+      <div id="messages" aria-live="polite"></div>
+
+      <form id="form">
+        <input id="input" autocomplete="off" placeholder="Ask your personal assistant..." />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
     <script src="chat.js"></script>
   </body>
 </html>
