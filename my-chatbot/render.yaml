@@ -2,6 +2,7 @@ services:
   - type: web
     name: my-personal-chatbot
     runtime: node
+    rootDir: my-chatbot
     plan: free
     buildCommand: npm install
     startCommand: npm start
@@ -16,3 +17,13 @@ services:
         value: https://api.openai.com/v1
       - key: OPENAI_MODEL
         value: gpt-4o-mini
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: REPLICATE_API_KEY
+        sync: false
+      - key: REPLICATE_VIDEO_MODEL
+        value: minimax/video-01
+      - key: VIDEO_PROVIDER
+        value: replicate
